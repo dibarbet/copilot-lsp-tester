@@ -114,6 +114,7 @@ const session = await joinSession({
                             dotnetPath: { type: "string", description: "Override the 'dotnet' executable." },
                             cwd: { type: "string", description: "Working directory for the server process. Default: the dll directory." },
                             autoRespond: { type: "boolean", description: "Auto-answer server->client infra requests (workspace/configuration, workDoneProgress/create, ...). Default true; required for project load/progress to proceed." },
+                            env: { type: "object", additionalProperties: { type: "string" }, description: "Extra environment variables for the server process, merged over the inherited environment. Useful for diagnostics, e.g. { \"DOTNET_DiagnosticPorts\": \"roslynperf\" } to let `dotnet-trace collect --diagnostic-port roslynperf` capture from startup, or DOTNET_gcServer / DOTNET_TieredCompilation toggles." },
                         },
                     },
                     handler: async (ctx) => {
