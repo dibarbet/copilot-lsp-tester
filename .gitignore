@@ -1,0 +1,10 @@
+# Node / editor noise
+node_modules/
+npm-debug.log*
+.DS_Store
+Thumbs.db
+*.log
+
+# Local server output / scratch
+artifacts/
+*.tmp
